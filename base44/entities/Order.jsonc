@@ -1,0 +1,163 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "order_code": {
+      "type": "string",
+      "title": "\u06a9\u062f \u0633\u0641\u0627\u0631\u0634"
+    },
+    "client_ref": {
+      "type": "string",
+      "title": "\u0634\u0646\u0627\u0633\u0647 \u06cc\u06a9\u062a\u0627\u06cc \u062b\u0628\u062a (\u062c\u0644\u0648\u06af\u06cc\u0631\u06cc \u0627\u0632 \u062a\u06a9\u0631\u0627\u0631)"
+    },
+    "customer_name": {
+      "type": "string",
+      "title": "\u0646\u0627\u0645 \u0645\u0634\u062a\u0631\u06cc"
+    },
+    "phone": {
+      "type": "string",
+      "title": "\u0634\u0645\u0627\u0631\u0647 \u062a\u0645\u0627\u0633"
+    },
+    "address": {
+      "type": "string",
+      "title": "\u0622\u062f\u0631\u0633"
+    },
+    "postal_code": {
+      "type": "string",
+      "title": "\u06a9\u062f \u067e\u0633\u062a\u06cc"
+    },
+    "status": {
+      "type": "string",
+      "title": "\u0648\u0636\u0639\u06cc\u062a \u0627\u0631\u0633\u0627\u0644",
+      "enum": [
+        "new",
+        "confirmed",
+        "processing",
+        "handed_to_carrier",
+        "shipping",
+        "delivered",
+        "canceled"
+      ],
+      "enumColors": [
+        "red",
+        "blue",
+        "yellow",
+        "purple",
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "new"
+    },
+    "payment_status": {
+      "type": "string",
+      "title": "\u0648\u0636\u0639\u06cc\u062a \u067e\u0631\u062f\u0627\u062e\u062a",
+      "enum": [
+        "unpaid",
+        "paid",
+        "failed",
+        "refunded"
+      ],
+      "enumColors": [
+        "red",
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "unpaid"
+    },
+    "shipping_method": {
+      "type": "string",
+      "title": "\u0631\u0648\u0634 \u0627\u0631\u0633\u0627\u0644",
+      "enum": [
+        "post",
+        "tipax"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "post"
+    },
+    "shipping_cost": {
+      "type": "number",
+      "title": "\u0647\u0632\u06cc\u0646\u0647 \u0627\u0631\u0633\u0627\u0644",
+      "default": 0
+    },
+    "carrier": {
+      "type": "string",
+      "title": "\u0634\u0631\u06a9\u062a \u062d\u0645\u0644"
+    },
+    "tracking_code": {
+      "type": "string",
+      "title": "\u06a9\u062f \u0631\u0647\u06af\u06cc\u0631\u06cc"
+    },
+    "handed_to_carrier_at": {
+      "type": "string",
+      "title": "\u062a\u0627\u0631\u06cc\u062e \u062a\u062d\u0648\u06cc\u0644 \u0628\u0647 \u0634\u0631\u06a9\u062a \u062d\u0645\u0644",
+      "format": "date-time"
+    },
+    "subtotal": {
+      "type": "number",
+      "title": "\u062c\u0645\u0639 \u0627\u0642\u0644\u0627\u0645",
+      "default": 0
+    },
+    "discount_code": {
+      "type": "string",
+      "title": "\u06a9\u062f \u062a\u062e\u0641\u06cc\u0641"
+    },
+    "discount_amount": {
+      "type": "number",
+      "title": "\u0645\u0628\u0644\u063a \u062a\u062e\u0641\u06cc\u0641",
+      "default": 0
+    },
+    "total": {
+      "type": "number",
+      "title": "\u0645\u0628\u0644\u063a \u0646\u0647\u0627\u06cc\u06cc",
+      "default": 0
+    },
+    "items_summary": {
+      "type": "string",
+      "title": "\u062e\u0644\u0627\u0635\u0647 \u0627\u0642\u0644\u0627\u0645"
+    },
+    "color": {
+      "type": "string",
+      "title": "\u0631\u0646\u06af"
+    },
+    "measurements": {
+      "type": "string",
+      "title": "\u0627\u0646\u062f\u0627\u0632\u0647\u200c\u0647\u0627\u06cc \u0628\u062f\u0646 \u0645\u0634\u062a\u0631\u06cc"
+    },
+    "notes": {
+      "type": "string",
+      "title": "\u06cc\u0627\u062f\u062f\u0627\u0634\u062a"
+    }
+  },
+  "required": [
+    "customer_name",
+    "phone",
+    "address"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

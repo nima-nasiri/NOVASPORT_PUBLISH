@@ -1,0 +1,6 @@
+{
+  "name": "NOVA SPORT",
+  "description": "نوا اسپرت — پوشاک ورزشی حرفه‌ای با سیستم پیشنهاد هوشمند سایز. ثبت سفارش آنلاین و اطلاع‌رسانی در کانال رسمی تلگرام.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

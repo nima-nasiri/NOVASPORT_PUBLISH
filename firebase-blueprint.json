@@ -1,0 +1,1455 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Athletic apparel product listed in the NOVA SPORT catalog.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Product display name."
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique product SKU code."
+        },
+        "price": {
+          "type": "number",
+          "description": "Regular product price in Toman."
+        },
+        "salePrice": {
+          "type": "number",
+          "description": "Optional discounted sale price in Toman."
+        },
+        "shortDescription": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Short summary shown on product detail page."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Full product description."
+        },
+        "images": {
+          "type": "array",
+          "description": "External image URLs (Cloudinary), primary image first, max 12 items."
+        },
+        "imageAssets": {
+          "type": "array",
+          "description": "Structured media assets with url, publicId, and isPrimary, max 12 items."
+        },
+        "categoryId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Reference to category document ID or slug."
+        },
+        "fabric": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Fabric composition details."
+        },
+        "features": {
+          "type": "array",
+          "description": "List of key product features, max 20 items."
+        },
+        "colors": {
+          "type": "array",
+          "description": "Available color names, max 20 items."
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Available size labels, max 20 items."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Summary size x color inventory variants (variantId, size, color, sku, stock, active), max 80 items."
+        },
+        "stock": {
+          "type": "number",
+          "description": "Total available stock count."
+        },
+        "sizeStockEnabled": {
+          "type": "boolean",
+          "description": "Whether inventory is tracked per size or per variant."
+        },
+        "sizeChart": {
+          "type": "object",
+          "description": "Structured size chart map with measure_type, fields, and rows."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the product is visible in the public storefront."
+        },
+        "deleted": {
+          "type": "boolean",
+          "description": "Soft-delete flag; deleted products must always have active == false."
+        },
+        "deletedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp when soft-deleted."
+        },
+        "isNew": {
+          "type": "boolean",
+          "description": "Marks product as a new arrival."
+        },
+        "isBestseller": {
+          "type": "boolean",
+          "description": "Marks product as a bestseller."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "name",
+        "code",
+        "price",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductVariant": {
+      "title": "ProductVariant",
+      "description": "Atomic per-variant inventory document under /products/{productId}/variants/{variantId}.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "variantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "size": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "stock": {
+          "type": "number",
+          "description": "Non-negative integer stock count modified atomically via Firestore transactions."
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "lastOrderItemId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Reference to the orderItem that last atomically decremented this variant."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "variantId",
+        "size",
+        "color",
+        "sku",
+        "stock",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product category.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imagePublicId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display order priority on storefront (0 to 9999, lower appears first)."
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "deletedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record containing private PII, payment state, reservation metadata, and fulfillment state.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "clientRef": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackKey": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "itemIds": {
+          "type": "array",
+          "description": "1 to 5 unique orderItem document IDs created atomically with this order."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "postalCode": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Mandatory 10-digit Iranian postal code (^[0-9]{10}$) enforced on all new order creations; legacy orders remain readable/updatable."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "awaiting_admin_confirmation",
+            "rejected",
+            "awaiting_payment",
+            "payment_under_review",
+            "payment_rejected",
+            "paid",
+            "ready_for_shipping",
+            "new",
+            "confirmed",
+            "preparing",
+            "processing",
+            "handed_to_carrier",
+            "shipped",
+            "in_transit",
+            "shipping",
+            "delivered",
+            "canceled",
+            "cancelled",
+            "expired"
+          ]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": [
+            "unpaid",
+            "pending_verification",
+            "receipt_received",
+            "under_review",
+            "paid",
+            "rejected",
+            "failed",
+            "refunded"
+          ]
+        },
+        "paymentProvider": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "paidAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "telegramChatId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "telegramUserId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "telegramUsername": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "telegramLinkedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "receiptPublicId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "receiptFormat": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "receiptBytes": {
+          "type": "number"
+        },
+        "receiptReceivedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "receiptTelegramFileId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "paymentReviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "paymentReviewedBy": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "paymentAdminNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "paymentVerificationMethod": {
+          "type": "string",
+          "enum": [
+            "manual_bank_account_check",
+            "bank_statement_reconciliation"
+          ]
+        },
+        "paymentVerifiedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "paymentBankCreditVerified": {
+          "type": "boolean"
+        },
+        "paymentReceiptSha256": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "paymentTxRefHash": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "paymentRiskLevel": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "paymentFlagCount": {
+          "type": "integer"
+        },
+        "paymentProofId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "shippingDeadlineAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "slaWarning20hSentAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "slaOverdue24hSentAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "shippingMethod": {
+          "type": "string",
+          "enum": [
+            "post",
+            "tipax"
+          ]
+        },
+        "shippingCost": {
+          "type": "number"
+        },
+        "carrier": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "handedToCarrierAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discountCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "measurements": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "stockReserved": {
+          "type": "boolean"
+        },
+        "stockReleased": {
+          "type": "boolean"
+        },
+        "stockReleasedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reservationMinutes": {
+          "type": "number"
+        },
+        "reservationExpiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "approvedBy": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "rejectedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rejectReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "canceledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "cancelReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "statusHistory": {
+          "type": "array",
+          "description": "Bounded audit log of order status and payment transitions (max 25 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderCode",
+        "clientRef",
+        "customerUid",
+        "trackKey",
+        "itemIds",
+        "customerName",
+        "phone",
+        "address",
+        "status",
+        "paymentStatus",
+        "shippingMethod",
+        "subtotal",
+        "total",
+        "stockReserved",
+        "stockReleased",
+        "reservationMinutes",
+        "reservationExpiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Immutable line item created atomically with its parent Order and variant stock decrement.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "variantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "variantSku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "productCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "suggestedSize": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "snug",
+            "normal",
+            "loose"
+          ]
+        },
+        "measurements": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "lineTotal": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "customerUid",
+        "productId",
+        "variantId",
+        "variantSku",
+        "productName",
+        "productCode",
+        "size",
+        "color",
+        "quantity",
+        "price",
+        "lineTotal",
+        "createdAt"
+      ]
+    },
+    "OrderTracker": {
+      "title": "OrderTracker",
+      "description": "Zero-PII order status projection keyed by 64-char SHA-256(orderCode|phone10); never listable.",
+      "type": "object",
+      "properties": {
+        "trackKey": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "awaiting_admin_confirmation",
+            "rejected",
+            "awaiting_payment",
+            "payment_under_review",
+            "payment_rejected",
+            "paid",
+            "ready_for_shipping",
+            "new",
+            "confirmed",
+            "preparing",
+            "processing",
+            "handed_to_carrier",
+            "shipped",
+            "in_transit",
+            "shipping",
+            "delivered",
+            "canceled",
+            "cancelled",
+            "expired"
+          ]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": [
+            "unpaid",
+            "pending_verification",
+            "receipt_received",
+            "under_review",
+            "paid",
+            "rejected",
+            "failed",
+            "refunded"
+          ]
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "items": {
+          "type": "array",
+          "description": "Up to 5 compact item snapshots (name, code, size, color, qty) with zero PII."
+        },
+        "shippingMethod": {
+          "type": "string",
+          "enum": [
+            "post",
+            "tipax"
+          ]
+        },
+        "shippingCost": {
+          "type": "number"
+        },
+        "carrier": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "handedToCarrierAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "reservationExpiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "stockReleased": {
+          "type": "boolean"
+        },
+        "rejectReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trackKey",
+        "orderId",
+        "orderCode",
+        "status",
+        "paymentStatus",
+        "shippingMethod",
+        "subtotal",
+        "total",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DiscountCode": {
+      "title": "DiscountCode",
+      "description": "Promotional discount code keyed by uppercase code; never listable publicly; admin notes isolated in discountAdminMeta.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "percent": {
+          "type": "number"
+        },
+        "minTotal": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "usageLimit": {
+          "type": "number",
+          "description": "Maximum allowed redemptions (0 = unlimited)."
+        },
+        "usageCount": {
+          "type": "number",
+          "description": "Current redemption count incremented atomically during orders."
+        },
+        "lastOrderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "percent",
+        "minTotal",
+        "active",
+        "usageLimit",
+        "usageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DiscountAdminMeta": {
+      "title": "DiscountAdminMeta",
+      "description": "Strictly admin-only internal notes for discount codes.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "note",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Singleton public store information, shipping rates, reservation duration, and policy notes.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "postalCode": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(|[0-9]{10})$"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "landlinePhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "supportEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "instagramId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "telegramChannelUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "hours": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "closedDay": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "onlineNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "postCost": {
+          "type": "number"
+        },
+        "tipaxCost": {
+          "type": "number"
+        },
+        "freeShippingThreshold": {
+          "type": "number"
+        },
+        "reservationMinutes": {
+          "type": "number",
+          "description": "Unpaid order stock reservation window in minutes (15 to 1440)."
+        },
+        "shippingNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "paymentNote": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "returnPolicy": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "supportNote": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "heroImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "heroImagePublicId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storeName",
+        "updatedAt"
+      ]
+    },
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile with isolated PII and immutable role.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "user",
+            "admin"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized admin allowlist keyed by Firebase Auth UID with owner/admin role hierarchy.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "owner",
+            "admin"
+          ]
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "invitedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "invitedByEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "role",
+        "active",
+        "grantedAt",
+        "updatedAt"
+      ]
+    },
+    "TelegramLog": {
+      "title": "TelegramLog",
+      "description": "Idempotency and delivery audit log for Telegram notifications.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "type",
+        "createdAt"
+      ]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Admin-only bank card transfer settings used by the server Telegram bot to send verified payment details.",
+      "type": "object",
+      "properties": {
+        "cardNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "cardHolder": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "bankName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "cardNumber",
+        "cardHolder",
+        "bankName",
+        "updatedAt"
+      ]
+    },
+    "TelegramOrderLink": {
+      "title": "TelegramOrderLink",
+      "description": "Server-managed hashed Deep Link token binding a specific order to one customer Telegram account.",
+      "type": "object",
+      "properties": {
+        "tokenHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "used": {
+          "type": "boolean"
+        },
+        "telegramUserId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "telegramChatId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "usedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "tokenHash",
+        "orderId",
+        "orderCode",
+        "used",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TelegramUpdate": {
+      "title": "TelegramUpdate",
+      "description": "Processed Telegram webhook update IDs for strict idempotency.",
+      "type": "object",
+      "properties": {
+        "updateId": {
+          "type": "number"
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "updateId",
+        "createdAt"
+      ]
+    },
+    "TelegramCustomerSession": {
+      "title": "TelegramCustomerSession",
+      "description": "Active order binding for a Telegram customer chat submitting payment receipts.",
+      "type": "object",
+      "properties": {
+        "telegramUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "telegramChatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "telegramUserId",
+        "telegramChatId",
+        "orderId",
+        "orderCode",
+        "updatedAt"
+      ]
+    },
+    "PaymentReceipt": {
+      "title": "PaymentReceipt",
+      "description": "Admin-only receipt proof metadata, cryptographic/perceptual hashes, assistive OCR extraction summary, and anomaly flags. Never sets order paid.",
+      "type": "object",
+      "properties": {
+        "receiptId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderCode": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "status": { "type": "string", "enum": ["pending_verification", "approved", "rejected"] },
+        "riskLevel": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "ocrStatus": { "type": "string", "maxLength": 24 },
+        "imageSha256": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "decodedPixelSha256": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "perceptualHash": { "type": "string", "minLength": 16, "maxLength": 16 },
+        "txRefHash": { "type": "string", "maxLength": 64 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "format": { "type": "string", "enum": ["jpeg", "png", "webp"] },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "bytes": { "type": "integer" },
+        "bankCreditVerified": { "type": "boolean" },
+        "requiresManualVerification": { "type": "boolean" },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "receiptId", "orderId", "orderCode", "status", "riskLevel",
+        "imageSha256", "decodedPixelSha256", "perceptualHash",
+        "mimeType", "format", "width", "height", "bytes",
+        "bankCreditVerified", "requiresManualVerification", "createdAt", "updatedAt"
+      ]
+    },
+    "PaymentTransactionRef": {
+      "title": "PaymentTransactionRef",
+      "description": "Immutable admin-only unique claim keyed by SHA-256 of normalized bank transaction reference to prevent reuse across orders.",
+      "type": "object",
+      "properties": {
+        "refHash": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderCode": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "verifiedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "verificationMethod": { "type": "string", "enum": ["manual_bank_account_check", "bank_statement_reconciliation"] },
+        "amountToman": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["refHash", "orderId", "orderCode", "verifiedByUid", "verificationMethod", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Storefront products; active products are publicly readable, writes are strictly admin-only."
+    },
+    "/products/{productId}/variants/{variantId}": {
+      "schema": {
+        "$ref": "#/entities/ProductVariant"
+      },
+      "description": "Atomic per-variant inventory counters; admins manage freely, customers may only atomically decrement stock alongside a verified new orderItem + order transaction."
+    },
+    "/categories/{categoryId}": {
+      "schema": {
+        "$ref": "#/entities/Category"
+      },
+      "description": "Product categories; active categories are publicly readable, writes are admin-only."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Customer orders containing PII; owner may create via atomic rules-verified transaction and read own order; all updates/listing across customers are strictly admin-only."
+    },
+    "/orderItems/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/OrderItem"
+      },
+      "description": "Immutable order line items created atomically with verified Firestore pricing and variant stock decrement."
+    },
+    "/orderTrackers/{trackKey}": {
+      "schema": {
+        "$ref": "#/entities/OrderTracker"
+      },
+      "description": "Zero-PII tracking projection keyed by 64-char SHA-256(orderCode|phone10); never listable; updated strictly by admins."
+    },
+    "/discountCodes/{code}": {
+      "schema": {
+        "$ref": "#/entities/DiscountCode"
+      },
+      "description": "Discount codes keyed by uppercase code; never listable publicly; usageCount atomically incremented only inside verified order transactions."
+    },
+    "/discountAdminMeta/{code}": {
+      "schema": {
+        "$ref": "#/entities/DiscountAdminMeta"
+      },
+      "description": "Internal admin notes for discount codes; strictly admin-only."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/StoreSettings"
+      },
+      "description": "Singleton store settings document at /storeSettings/main; publicly readable via get, admin-only writes."
+    },
+    "/users/{uid}": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "User profiles; owner can read/create/update own non-role fields, admins can list/manage."
+    },
+    "/admins/{uid}": {
+      "schema": {
+        "$ref": "#/entities/Admin"
+      },
+      "description": "Internal server-brokered admin allowlist keyed by Firebase Auth UID (managed strictly via Firebase Console; zero client self-promotion)."
+    },
+    "/storeSettings/payment": {
+      "schema": {
+        "$ref": "#/entities/PaymentSettings"
+      },
+      "description": "Private admin-only bank card settings used by the server Telegram bot."
+    },
+    "/telegramLogs/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/TelegramLog"
+      },
+      "description": "Telegram notification idempotency and delivery logs."
+    },
+    "/telegramOrderLinks/{tokenHash}": {
+      "schema": {
+        "$ref": "#/entities/TelegramOrderLink"
+      },
+      "description": "Server-managed hashed Deep Link tokens binding orders to customer Telegram accounts."
+    },
+    "/telegramUpdates/{updateId}": {
+      "schema": {
+        "$ref": "#/entities/TelegramUpdate"
+      },
+      "description": "Processed Telegram webhook update IDs preventing duplicate processing."
+    },
+    "/telegramCustomerSessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/TelegramCustomerSession"
+      },
+      "description": "Server-managed active order mapping for Telegram customer chats."
+    },
+    "/paymentReceipts/{receiptId}": {
+      "schema": {
+        "$ref": "#/entities/PaymentReceipt"
+      },
+      "description": "Private admin-only receipt proof metadata, hashes, OCR summary, and risk flags; never auto-confirms payment."
+    },
+    "/paymentTransactionRefs/{refHash}": {
+      "schema": {
+        "$ref": "#/entities/PaymentTransactionRef"
+      },
+      "description": "Immutable admin-only unique bank transaction reference claims preventing reuse across orders."
+    }
+  }
+}

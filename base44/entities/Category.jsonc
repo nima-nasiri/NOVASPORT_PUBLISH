@@ -1,0 +1,43 @@
+{
+  "name": "Category",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "\u0646\u0627\u0645 \u062f\u0633\u062a\u0647"
+    },
+    "slug": {
+      "type": "string",
+      "title": "\u0634\u0646\u0627\u0633\u0647"
+    },
+    "description": {
+      "type": "string",
+      "title": "\u062a\u0648\u0636\u06cc\u062d\u0627\u062a"
+    },
+    "image": {
+      "type": "string",
+      "title": "\u062a\u0635\u0648\u06cc\u0631"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

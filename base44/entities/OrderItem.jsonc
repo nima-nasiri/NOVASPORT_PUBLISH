@@ -1,0 +1,57 @@
+{
+  "name": "OrderItem",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "title": "\u0633\u0641\u0627\u0631\u0634"
+    },
+    "product_id": {
+      "type": "string",
+      "title": "\u0645\u062d\u0635\u0648\u0644"
+    },
+    "product_name": {
+      "type": "string",
+      "title": "\u0646\u0627\u0645 \u0645\u062d\u0635\u0648\u0644"
+    },
+    "product_code": {
+      "type": "string",
+      "title": "\u06a9\u062f \u0645\u062d\u0635\u0648\u0644"
+    },
+    "size": {
+      "type": "string",
+      "title": "\u0633\u0627\u06cc\u0632"
+    },
+    "quantity": {
+      "type": "number",
+      "title": "\u062a\u0639\u062f\u0627\u062f",
+      "default": 1
+    },
+    "price": {
+      "type": "number",
+      "title": "\u0642\u06cc\u0645\u062a \u0648\u0627\u062d\u062f"
+    }
+  },
+  "required": [
+    "product_name",
+    "size"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

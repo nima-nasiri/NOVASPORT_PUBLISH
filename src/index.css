@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 96 4% 96%;
+    --card: 0 0% 12%;
+    --card-foreground: 96 4% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 96 4% 96%;
+    --primary: 220 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 96 4% 96%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 346 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 220 100% 50%;
+    --radius: 0.25rem;
+    --nova: 220 100% 50%;
+    --sport: 346 100% 50%;
+    --obsidian: 0 0% 4%;
+    --slate-tech: 0 0% 12%;
+    --ghost: 96 4% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Archivo Black', 'Inter', system-ui, sans-serif;
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+  .font-fa-display {
+    font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 900;
+  }
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .text-nova { color: hsl(var(--nova)); }
+  .text-sport { color: hsl(var(--sport)); }
+  .bg-nova { background-color: hsl(var(--nova)); }
+  .bg-sport { background-color: hsl(var(--sport)); }
+  .border-nova { border-color: hsl(var(--nova)); }
+  .border-sport { border-color: hsl(var(--sport)); }
+
+  .kinetic-text {
+    text-shadow: 0 0 40px rgba(0,87,255,0.35);
+  }
+
+  .pulse-hover {
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), filter 0.3s ease;
+  }
+  .pulse-hover:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 24px rgba(0,87,255,0.4));
+  }
+
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .clip-speed {
+    clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee { animation: marquee 25s linear infinite; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slide-up { animation: slideUp 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,87,255,0.4); }
+    50% { box-shadow: 0 0 40px rgba(255,0,60,0.6); }
+  }
+  .animate-glow { animation: glowPulse 2s ease-in-out infinite; }
+
+  @keyframes cartIconBounce {
+    0% { transform: scale(1) rotate(0deg); }
+    24% { transform: scale(1.28) rotate(-12deg); }
+    48% { transform: scale(0.92) rotate(7deg); }
+    72% { transform: scale(1.1) rotate(-3deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .animate-cart-bounce {
+    animation: cartIconBounce 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes cartBadgePop {
+    0% { transform: scale(0.45); box-shadow: 0 0 0 0 rgba(255, 0, 60, 0.7); }
+    42% { transform: scale(1.42); box-shadow: 0 0 16px 2px rgba(255, 0, 60, 0.65); }
+    72% { transform: scale(0.92); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 60, 0); }
+  }
+  .animate-cart-badge-pop {
+    animation: cartBadgePop 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes cartNumberRoll {
+    0% { opacity: 0; transform: translateY(70%); }
+    100% { opacity: 1; transform: translateY(0%); }
+  }
+  .animate-cart-number-roll {
+    animation: cartNumberRoll 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes cartRingRipple {
+    0% { opacity: 0.9; transform: scale(0.65); }
+    100% { opacity: 0; transform: scale(2.15); }
+  }
+  .animate-cart-ripple {
+    animation: cartRingRipple 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes cartDeltaFloat {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.7); }
+    22% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
+    75% { opacity: 1; transform: translate(-50%, -24px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -34px) scale(0.9); }
+  }
+  .animate-cart-delta {
+    animation: cartDeltaFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes cartToastIn {
+    0% { opacity: 0; transform: translateY(-16px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .animate-cart-toast {
+    animation: cartToastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes cartToastProgress {
+    0% { transform: scaleX(1); }
+    100% { transform: scaleX(0); }
+  }
+  .animate-cart-progress {
+    transform-origin: right center;
+    animation: cartToastProgress 3.6s linear both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-cart-bounce,
+    .animate-cart-badge-pop,
+    .animate-cart-number-roll,
+    .animate-cart-ripple,
+    .animate-cart-delta,
+    .animate-cart-toast,
+    .animate-cart-progress {
+      animation: none !important;
+    }
+  }
+}
